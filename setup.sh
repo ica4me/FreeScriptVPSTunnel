@@ -213,6 +213,7 @@ wget -q -O /usr/bin/netf "https://raw.githubusercontent.com/ica4me/FreeScriptVPS
 wget -q -O /usr/bin/bbr "https://raw.githubusercontent.com/ica4me/FreeScriptVPSTunnel/main/bbr.sh"
 wget -q -O /usr/bin/slowdns "https://raw.githubusercontent.com/ica4me/FreeScriptVPSTunnel/main/slowdns.sh"
 wget -q -O /usr/bin/install-sslh "https://raw.githubusercontent.com/ica4me/FreeScriptVPSTunnel/main/install-sslh.sh"
+wget -q -O /usr/bin/install-hysteria "https://raw.githubusercontent.com/ica4me/FreeScriptVPSTunnel/main/install-hysteria.sh"
 #wget -q -O /usr/bin/del-xrays "https://raw.githubusercontent.com/ica4me/FreeScriptVPSTunnel/main/del-xrays.sh"
 #wget -q -O /usr/bin/user-xrays "https://raw.githubusercontent.com/ica4me/FreeScriptVPSTunnel/main/user-xrays.sh"
 chmod +x /usr/bin/add-ws
@@ -250,6 +251,7 @@ chmod +x /usr/bin/netf
 chmod +x /usr/bin/bbr
 chmod +x /usr/bin/slowdns
 chmod +x /usr/bin/install-sslh
+chmod +x /usr/bin/install-hysteria
 #chmod +x /usr/bin/del-xrays
 #chmod +x /usr/bin/user-xrays
 
