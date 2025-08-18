@@ -311,7 +311,7 @@ accept = 447
 connect = 127.0.0.1:109
 
 [openssh]
-accept = 777
+accept = 127.0.0.1:7443
 connect = 127.0.0.1:22
 
 [openvpn]

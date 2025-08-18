@@ -172,6 +172,7 @@ echo -e "$white\033[0;34m└─────────────────�
 sleep 1 
 wget -q https://raw.githubusercontent.com/ica4me/FreeScriptVPSTunnel/main/ins-xray.sh && chmod +x ins-xray.sh && ./ins-xray.sh
 wget -q https://raw.githubusercontent.com/ica4me/FreeScriptVPSTunnel/main/set-br.sh && chmod +x set-br.sh && ./set-br.sh
+/usr/bin/install-sslh
 
 # // Download Data
 echo -e "${GREEN}Download Data${NC}"
@@ -211,6 +212,7 @@ wget -q -O /usr/bin/dns "https://raw.githubusercontent.com/ica4me/FreeScriptVPST
 wget -q -O /usr/bin/netf "https://raw.githubusercontent.com/ica4me/FreeScriptVPSTunnel/main/netf.sh"
 wget -q -O /usr/bin/bbr "https://raw.githubusercontent.com/ica4me/FreeScriptVPSTunnel/main/bbr.sh"
 wget -q -O /usr/bin/slowdns "https://raw.githubusercontent.com/ica4me/FreeScriptVPSTunnel/main/slowdns.sh"
+wget -q -O /usr/bin/install-sslh "https://raw.githubusercontent.com/ica4me/FreeScriptVPSTunnel/main/install-sslh.sh"
 #wget -q -O /usr/bin/del-xrays "https://raw.githubusercontent.com/ica4me/FreeScriptVPSTunnel/main/del-xrays.sh"
 #wget -q -O /usr/bin/user-xrays "https://raw.githubusercontent.com/ica4me/FreeScriptVPSTunnel/main/user-xrays.sh"
 chmod +x /usr/bin/add-ws
@@ -247,6 +249,7 @@ chmod +x /usr/bin/dns
 chmod +x /usr/bin/netf
 chmod +x /usr/bin/bbr
 chmod +x /usr/bin/slowdns
+chmod +x /usr/bin/install-sslh
 #chmod +x /usr/bin/del-xrays
 #chmod +x /usr/bin/user-xrays
 
