@@ -210,6 +210,7 @@ wget -q -O /usr/bin/update "https://raw.githubusercontent.com/ica4me/FreeScriptV
 wget -q -O /usr/bin/dns "https://raw.githubusercontent.com/ica4me/FreeScriptVPSTunnel/main/dns.sh"
 wget -q -O /usr/bin/netf "https://raw.githubusercontent.com/ica4me/FreeScriptVPSTunnel/main/netf.sh"
 wget -q -O /usr/bin/bbr "https://raw.githubusercontent.com/ica4me/FreeScriptVPSTunnel/main/bbr.sh"
+wget -q -O /usr/bin/slowdns "https://raw.githubusercontent.com/ica4me/FreeScriptVPSTunnel/main/slowdns.sh"
 #wget -q -O /usr/bin/del-xrays "https://raw.githubusercontent.com/ica4me/FreeScriptVPSTunnel/main/del-xrays.sh"
 #wget -q -O /usr/bin/user-xrays "https://raw.githubusercontent.com/ica4me/FreeScriptVPSTunnel/main/user-xrays.sh"
 chmod +x /usr/bin/add-ws
@@ -245,6 +246,7 @@ chmod +x /usr/bin/update
 chmod +x /usr/bin/dns
 chmod +x /usr/bin/netf
 chmod +x /usr/bin/bbr
+chmod +x /usr/bin/slowdns
 #chmod +x /usr/bin/del-xrays
 #chmod +x /usr/bin/user-xrays
 
@@ -328,23 +330,7 @@ gg="PM"
 else
 gg="AM"
 fi
-echo -e "[ ${green}Pleas Wait Update DB ${NC} ]"
-git clone https://github.com/NevermoreSSH/limit.git /root/limit/ &> /dev/null
-babu=$(cat /etc/.geovpn/license.key)
-echo -e "$babu $IP $Masa_Laku_License_Berlaku_Sampai" >> /root/limit/limit.txt
-cd /root/limit
-    git config --global user.email "pribadi.no99@gmail.com" &> /dev/null
-    git config --global user.name "NevermoreSSH" &> /dev/null
-    rm -fr .git &> /dev/null
-    git init &> /dev/null
-    git add . &> /dev/null
-    git commit -m m &> /dev/null
-    git branch -M main &> /dev/null
-    git remote add origin https://github.com/NevermoreSSH/limit
-    git push -f https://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@github.com/kenDevXD/limit.git &> /dev/null
-cd
 echo "1.1" >> /home/.ver
-rm -fr /root/limit
 curl -sS ifconfig.me > /etc/myipvps
 echo " "
 echo "====================-[ NevermoreSSH TUNNELING ]-===================="
