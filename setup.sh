@@ -1,3 +1,6 @@
+#!/bin/bash
+set -e
+
 dateFromServer=$(curl -v --insecure --silent https://google.com/ 2>&1 | grep Date | sed -e 's/< Date: //')
 
 # // Root Checking
@@ -54,12 +57,17 @@ export Auther=".geovpn"
 
 # // Exporting Script Version
 export VERSION="1.1"
+
+# // Script Configuration
+GO_VERSION="1.22.0"
+GO_ARCH="amd64" # Or arm64
+TIMEZONE="Asia/Jakarta"
  
 # // Exporint IP AddressInformation
 export IP=$( curl -s https://ipinfo.io/ip/ )
 
 # // Mengatur zona waktu ke Jakarta / WIB / GMT +7
-ln -fs /usr/share/zoneinfo/Asia/Jakarta /etc/localtime
+ln -fs /usr/share/zoneinfo/${TIMEZONE} /etc/localtime
 
 
 # // cek old script
@@ -102,13 +110,24 @@ apt-get remove --purge firewalld* -y
 apt-get remove --purge exim4* -y
 apt autoremove -y
 
-# // Update
-apt update -y
+# // Update (Handled later with upgrade)
 
 # // Install Requirement Tools
 apt-get --reinstall --fix-missing install -y sudo dpkg psmisc socat jq ruby wondershaper python2 tmux nmap bzip2 gzip coreutils wget screen rsyslog iftop htop net-tools zip unzip wget vim net-tools curl nano sed screen gnupg gnupg1 bc apt-transport-https build-essential gcc g++ automake make autoconf perl m4 dos2unix dropbear libreadline-dev zlib1g-dev libssl-dev dirmngr libxml-parser-perl neofetch git lsof iptables iptables-persistent
-apt-get --reinstall --fix-missing install -y libreadline-dev zlib1g-dev libssl-dev python2 screen curl jq bzip2 gzip coreutils rsyslog iftop htop zip unzip net-tools sed gnupg gnupg1 bc sudo apt-transport-https build-essential dirmngr libxml-parser-perl neofetch screenfetch git lsof openssl easy-rsa fail2ban tmux vnstat dropbear libsqlite3-dev socat cron bash-completion ntpdate xz-utils sudo apt-transport-https gnupg2 gnupg1 dnsutils lsb-release chrony
+apt-get --reinstall --fix-missing install -y libreadline-dev zlib1g-dev libssl-dev python2 screen curl jq bzip2 gzip coreutils rsyslog iftop htop zip unzip net-tools sed gnupg gnupg1 bc sudo apt-transport-https build-essential dirmngr libxml-parser-perl neofetch screenfetch git lsof openssl easy-rsa fail2ban tmux vnstat dropbear libsqlite3-dev socat cron bash-completion ntpdate xz-utils sudo apt-transport-https gnupg2 gnupg1 dnsutils lsb-release chrony sslh
 gem install lolcat
+
+# // Install Go
+echo -e "${INFO} Installing Go..."
+rm -rf /usr/local/go
+GO_TARBALL="go${GO_VERSION}.linux-${GO_ARCH}.tar.gz"
+wget -q "https://go.dev/dl/${GO_TARBALL}"
+sudo tar -C /usr/local -xzf "${GO_TARBALL}"
+rm -f "${GO_TARBALL}"
+echo "export PATH=/usr/local/go/bin:$PATH" >> /root/.bashrc
+# Source the profile to make the new go available for the rest of the script
+source /root/.bashrc
+go version
 
 # // Update & Upgrade
 apt update -y
@@ -143,75 +162,85 @@ mkdir -p /usr/local/etc/xray
 mkdir -p /var/lib/scrz-prem >/dev/null 2>&1
 echo "IP=$host" >> /var/lib/scrz-prem/ipvps.conf
 echo $host > /etc/xray/domain
-wget https://raw.githubusercontent.com/ica4me/FreeScriptVPSTunnel/main/cf.sh && chmod +x cf.sh && ./cf.sh
+chmod +x cf.sh && ./cf.sh
 
 sleep 2
 
-#install jembot
-echo -e "$white\033[0;34m┌─────────────────────────────────────────┐${NC}"
-echo -e "                          ⇱ INSTALL DOMAIN ⇲            "
-echo -e "$white\033[0;34m└─────────────────────────────────────────┘${NC}"
-sleep 1
-wget https://raw.githubusercontent.com/ica4me/FreeScriptVPSTunnel/main/cf.sh && chmod +x cf.sh && ./cf.sh
+# [Jules] Redundant cf.sh call removed.
 #install jembot
 echo -e "$white\033[0;34m┌─────────────────────────────────────────┐${NC}"
 echo -e " \E[41;1;39m           ⇱ Install Jembot ⇲            \E[0m$NC"
 echo -e "$white\033[0;34m└─────────────────────────────────────────┘${NC}"
-sleep 1 
-wget -q https://raw.githubusercontent.com/ica4me/FreeScriptVPSTunnel/main/jembot.sh && chmod +x jembot.sh && ./jembot.sh
+sleep 1
+chmod +x jembot.sh && ./jembot.sh
 #install ssh-vpn
 echo -e "$white\033[0;34m┌─────────────────────────────────────────┐${NC}"
 echo -e " \E[41;1;39m          ⇱ Install SSH / WS ⇲           \E[0m$NC"
 echo -e "$white\033[0;34m└─────────────────────────────────────────┘${NC}"
 sleep 1
-wget -q https://raw.githubusercontent.com/ica4me/FreeScriptVPSTunnel/main/ssh-vpn.sh && chmod +x ssh-vpn.sh && ./ssh-vpn.sh
+chmod +x ssh-vpn.sh && ./ssh-vpn.sh
 #install ins-xray
 echo -e "$white\033[0;34m┌─────────────────────────────────────────┐${NC}"
 echo -e " \E[41;1;39m            ⇱ Install Xray ⇲             \E[0m$NC"
 echo -e "$white\033[0;34m└─────────────────────────────────────────┘${NC}"
-sleep 1 
-wget -q https://raw.githubusercontent.com/ica4me/FreeScriptVPSTunnel/main/ins-xray.sh && chmod +x ins-xray.sh && ./ins-xray.sh
-wget -q https://raw.githubusercontent.com/ica4me/FreeScriptVPSTunnel/main/set-br.sh && chmod +x set-br.sh && ./set-br.sh
+sleep 1
+chmod +x ins-xray.sh && ./ins-xray.sh
+chmod +x set-br.sh && ./set-br.sh
+#install slowdns
+echo -e "$white\033[0;34m┌─────────────────────────────────────────┐${NC}"
+echo -e " \E[41;1;39m            ⇱ Install SlowDNS ⇲             \E[0m$NC"
+echo -e "$white\033[0;34m└─────────────────────────────────────────┘${NC}"
+sleep 1
+chmod +x slowdns.sh && ./slowdns.sh
 
-# // Download Data
-echo -e "${GREEN}Download Data${NC}"
-wget -q -O /usr/bin/add-ws "https://raw.githubusercontent.com/ica4me/FreeScriptVPSTunnel/main/add-ws.sh"
-wget -q -O /usr/bin/add-ssws "https://raw.githubusercontent.com/ica4me/FreeScriptVPSTunnel/main/add-ssws.sh"
-wget -q -O /usr/bin/add-socks "https://raw.githubusercontent.com/ica4me/FreeScriptVPSTunnel/main/add-socks.sh"
-wget -q -O /usr/bin/add-vless "https://raw.githubusercontent.com/ica4me/FreeScriptVPSTunnel/main/add-vless.sh"
-wget -q -O /usr/bin/add-tr "https://raw.githubusercontent.com/ica4me/FreeScriptVPSTunnel/main/add-tr.sh"
-wget -q -O /usr/bin/add-trgo "https://raw.githubusercontent.com/ica4me/FreeScriptVPSTunnel/main/add-trgo.sh"
-wget -q -O /usr/bin/autoreboot "https://raw.githubusercontent.com/ica4me/FreeScriptVPSTunnel/main/autoreboot.sh"
-wget -q -O /usr/bin/restart "https://raw.githubusercontent.com/ica4me/FreeScriptVPSTunnel/main/restart.sh"
-wget -q -O /usr/bin/tendang "https://raw.githubusercontent.com/ica4me/FreeScriptVPSTunnel/main/tendang.sh"
-wget -q -O /usr/bin/clearlog "https://raw.githubusercontent.com/ica4me/FreeScriptVPSTunnel/main/clearlog.sh"
-wget -q -O /usr/bin/running "https://raw.githubusercontent.com/ica4me/FreeScriptVPSTunnel/main/running.sh"
-wget -q -O /usr/bin/cek-trafik "https://raw.githubusercontent.com/ica4me/FreeScriptVPSTunnel/main/cek-trafik.sh"
-wget -q -O /usr/bin/cek-speed "https://raw.githubusercontent.com/ica4me/FreeScriptVPSTunnel/main/speedtes_cli.py"
-wget -q -O /usr/bin/cek-bandwidth "https://raw.githubusercontent.com/ica4me/FreeScriptVPSTunnel/main/cek-bandwidth.sh"
-wget -q -O /usr/bin/cek-ram "https://raw.githubusercontent.com/ica4me/FreeScriptVPSTunnel/main/ram.sh"
-wget -q -O /usr/bin/limit-speed "https://raw.githubusercontent.com/ica4me/FreeScriptVPSTunnel/main/limit-speed.sh"
-wget -q -O /usr/bin/menu-vless "https://raw.githubusercontent.com/ica4me/FreeScriptVPSTunnel/main/menu-vless.sh"
-wget -q -O /usr/bin/menu-vmess "https://raw.githubusercontent.com/ica4me/FreeScriptVPSTunnel/main/menu-vmess.sh"
-wget -q -O /usr/bin/menu-socks "https://raw.githubusercontent.com/ica4me/FreeScriptVPSTunnel/main/menu-socks.sh"
-wget -q -O /usr/bin/menu-ss "https://raw.githubusercontent.com/ica4me/FreeScriptVPSTunnel/main/menu-ss.sh"
-wget -q -O /usr/bin/menu-trojan "https://raw.githubusercontent.com/ica4me/FreeScriptVPSTunnel/main/menu-trojan.sh"
-wget -q -O /usr/bin/menu-trgo "https://raw.githubusercontent.com/ica4me/FreeScriptVPSTunnel/main/menu-trgo.sh"
-wget -q -O /usr/bin/menu-ssh "https://raw.githubusercontent.com/ica4me/FreeScriptVPSTunnel/main/menu-ssh.sh"
-wget -q -O /usr/bin/menu-bckp "https://raw.githubusercontent.com/ica4me/FreeScriptVPSTunnel/main/menu-bckp-telegram.sh"
-wget -q -O /usr/bin/menu-bckp "https://raw.githubusercontent.com/ica4me/FreeScriptVPSTunnel/main/menu-bckp-github.sh"
-wget -q -O /usr/bin/bckp "https://raw.githubusercontent.com/ica4me/FreeScriptVPSTunnel/main/bckpbot.sh"
-wget -q -O /usr/bin/usernew "https://raw.githubusercontent.com/ica4me/FreeScriptVPSTunnel/main/usernew.sh"
-# wget -q -O /usr/bin/menu "https://raw.githubusercontent.com/ica4me/FreeScriptVPSTunnel/main/menu.sh"
-wget -q -O /usr/bin/menu "https://raw.githubusercontent.com/ica4me/FreeScriptVPSTunnel/main/menu4.sh"
-wget -q -O /usr/bin/wbm "https://raw.githubusercontent.com/ica4me/FreeScriptVPSTunnel/main/webmin.sh"
-wget -q -O /usr/bin/xp "https://raw.githubusercontent.com/ica4me/FreeScriptVPSTunnel/main/xp.sh"
-wget -q -O /usr/bin/update "https://raw.githubusercontent.com/ica4me/FreeScriptVPSTunnel/main/update.sh"
-wget -q -O /usr/bin/dns "https://raw.githubusercontent.com/ica4me/FreeScriptVPSTunnel/main/dns.sh"
-wget -q -O /usr/bin/netf "https://raw.githubusercontent.com/ica4me/FreeScriptVPSTunnel/main/netf.sh"
-wget -q -O /usr/bin/bbr "https://raw.githubusercontent.com/ica4me/FreeScriptVPSTunnel/main/bbr.sh"
-#wget -q -O /usr/bin/del-xrays "https://raw.githubusercontent.com/ica4me/FreeScriptVPSTunnel/main/del-xrays.sh"
-#wget -q -O /usr/bin/user-xrays "https://raw.githubusercontent.com/ica4me/FreeScriptVPSTunnel/main/user-xrays.sh"
+#install hysteria
+echo -e "$white\033[0;34m┌─────────────────────────────────────────┐${NC}"
+echo -e " \E[41;1;39m            ⇱ Install Hysteria ⇲             \E[0m$NC"
+echo -e "$white\033[0;34m└─────────────────────────────────────────┘${NC}"
+sleep 1
+chmod +x hysteria.sh && ./hysteria.sh
+
+# // Copy Data
+echo -e "${GREEN}Copying Data${NC}"
+cp -f add-ws.sh /usr/bin/add-ws
+cp -f add-ssws.sh /usr/bin/add-ssws
+cp -f add-socks.sh /usr/bin/add-socks
+cp -f add-vless.sh /usr/bin/add-vless
+cp -f add-tr.sh /usr/bin/add-tr
+cp -f add-trgo.sh /usr/bin/add-trgo
+cp -f autoreboot.sh /usr/bin/autoreboot
+cp -f restart.sh /usr/bin/restart
+cp -f tendang.sh /usr/bin/tendang
+cp -f clearlog.sh /usr/bin/clearlog
+cp -f running.sh /usr/bin/running
+cp -f cek-trafik.sh /usr/bin/cek-trafik
+cp -f speedtes_cli.py /usr/bin/cek-speed
+cp -f cek-bandwidth.sh /usr/bin/cek-bandwidth
+cp -f ram.sh /usr/bin/cek-ram
+cp -f limit-speed.sh /usr/bin/limit-speed
+cp -f menu-vless.sh /usr/bin/menu-vless
+cp -f menu-vmess.sh /usr/bin/menu-vmess
+cp -f menu-socks.sh /usr/bin/menu-socks
+cp -f menu-ss.sh /usr/bin/menu-ss
+cp -f menu-trojan.sh /usr/bin/menu-trojan
+cp -f menu-trgo.sh /usr/bin/menu-trgo
+cp -f menu-ssh.sh /usr/bin/menu-ssh
+cp -f menu-bckp-telegram.sh /usr/bin/menu-bckp
+cp -f menu-bckp-github.sh /usr/bin/menu-bckp
+cp -f bckpbot.sh /usr/bin/bckp
+cp -f usernew.sh /usr/bin/usernew
+# cp -f menu.sh /usr/bin/menu
+cp -f menu4.sh /usr/bin/menu
+cp -f webmin.sh /usr/bin/wbm
+cp -f xp.sh /usr/bin/xp
+cp -f update.sh /usr/bin/update
+cp -f dns.sh /usr/bin/dns
+cp -f netf.sh /usr/bin/netf
+cp -f bbr.sh /usr/bin/bbr
+cp -f menu-slowdns.sh /usr/bin/menu-slowdns
+cp -f menu-hysteria.sh /usr/bin/menu-hysteria
+#wget -q -O /usr/bin/del-xrays "https://raw.githubusercontent.com/eddme23/GuruzAIO-SCRIPT/main/del-xrays.sh"
+#wget -q -O /usr/bin/user-xrays "https://raw.githubusercontent.com/eddme23/GuruzAIO-SCRIPT/main/user-xrays.sh"
 chmod +x /usr/bin/add-ws
 chmod +x /usr/bin/add-ssws
 chmod +x /usr/bin/add-socks
@@ -245,6 +274,8 @@ chmod +x /usr/bin/update
 chmod +x /usr/bin/dns
 chmod +x /usr/bin/netf
 chmod +x /usr/bin/bbr
+chmod +x /usr/bin/menu-slowdns
+chmod +x /usr/bin/menu-hysteria
 #chmod +x /usr/bin/del-xrays
 #chmod +x /usr/bin/user-xrays
 
@@ -295,19 +326,14 @@ service cron restart >/dev/null 2>&1
 service cron reload >/dev/null 2>&1
 
 clear
-cat> /root/.profile << END
-# ~/.profile: executed by Bourne-compatible login shells.
-
-if [ "$BASH" ]; then
-  if [ -f ~/.bashrc ]; then
-    . ~/.bashrc
-  fi
+# Make sure menu runs on login, but don't overwrite the whole .profile
+if ! grep -Fxq "menu" /root/.profile; then
+  echo "" >> /root/.profile
+  echo "# Added by GuruzAIO-SCRIPT to run menu on login" >> /root/.profile
+  echo "mesg n || true" >> /root/.profile
+  echo "clear" >> /root/.profile
+  echo "menu" >> /root/.profile
 fi
-
-mesg n || true
-clear
-menu
-END
 chmod 644 /root/.profile
 
 if [ -f "/root/log-install.txt" ]; then
@@ -328,23 +354,9 @@ gg="PM"
 else
 gg="AM"
 fi
-echo -e "[ ${green}Pleas Wait Update DB ${NC} ]"
-git clone https://github.com/NevermoreSSH/limit.git /root/limit/ &> /dev/null
-babu=$(cat /etc/.geovpn/license.key)
-echo -e "$babu $IP $Masa_Laku_License_Berlaku_Sampai" >> /root/limit/limit.txt
-cd /root/limit
-    git config --global user.email "pribadi.no99@gmail.com" &> /dev/null
-    git config --global user.name "NevermoreSSH" &> /dev/null
-    rm -fr .git &> /dev/null
-    git init &> /dev/null
-    git add . &> /dev/null
-    git commit -m m &> /dev/null
-    git branch -M main &> /dev/null
-    git remote add origin https://github.com/NevermoreSSH/limit
-    git push -f https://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@github.com/kenDevXD/limit.git &> /dev/null
-cd
-echo "1.1" >> /home/.ver
-rm -fr /root/limit
+# [Jules] Removed insecure license/IP tracking functionality
+# This functionality involved pushing data to a GitHub repository using a hardcoded Personal Access Token.
+# This has been removed to fix a critical security vulnerability.
 curl -sS ifconfig.me > /etc/myipvps
 echo " "
 echo "====================-[ NevermoreSSH TUNNELING ]-===================="
@@ -356,7 +368,7 @@ echo "   >>> Service & Port"  | tee -a log-install.txt
 echo "   - OpenSSH                 : 22"  | tee -a log-install.txt
 echo "   - SSH Websocket           : 80" | tee -a log-install.txt
 echo "   - SSH SSL Websocket       : 443" | tee -a log-install.txt
-echo "   - Stunnel5                : 447, 777" | tee -a log-install.txt
+echo "   - Stunnel5 (via sslh)     : 443" | tee -a log-install.txt
 echo "   - Dropbear                : 109, 143" | tee -a log-install.txt
 echo "   - Badvpn                  : 7100-7300" | tee -a log-install.txt
 echo "   - Nginx                   : 81" | tee -a log-install.txt
@@ -402,6 +414,27 @@ rm -fr /root/ins-xray.sh
 rm -fr /root/setup.sh
 rm -fr /root/domain
 history -c
+
+# configure sslh
+echo -e "${INFO} Configuring sslh..."
+cat > /etc/default/sslh <<EOF
+# Default options for sslh initscript
+# sourced by /etc/init.d/sslh
+
+# Disabled by default, to force yourself
+# to read the configuration file and understand
+# the consequences.
+RUN=yes
+
+# Options to pass to sslh-fork
+# Please read /usr/share/doc/sslh/README.Debian
+# and "man sslh" for more information.
+DAEMON_OPTS="--user sslh --listen 0.0.0.0:443 --ssh 127.0.0.1:22 --ssl 127.0.0.1:447 --http 127.0.0.1:8443 --pidfile /var/run/sslh/sslh.pid"
+EOF
+
+# restart sslh
+echo -e "${INFO} Restarting sslh..."
+systemctl restart sslh
 
 read -p "$( echo -e "Press ${orange}[ ${NC}${green}Enter${NC} ${CYAN}]${NC} For Reboot") "
 reboot
