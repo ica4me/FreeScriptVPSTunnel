@@ -74,6 +74,8 @@ apt --fix-missing update && apt update && apt upgrade -y && apt install -y bzip2
 [ SERVICES ] <br>
 <br>
 ✅ SSH WEBSOCKET TLS & NON-TLS 443/80<br>
+✅ SSH SLOWDNS 53<br>
+✅ HYSTERIA UDP 10000-65000<br>
 ✅ XRAY VMESS WEBSOCKET TLS & NON-TLS 443/80<br>
 ✅ XRAY VLESS WEBSOCKET TLS & NON-TLS 443/80<br>
 ✅ XRAY TROJAN WEBSOCKET TLS & NON-TLS 443/80<br>
