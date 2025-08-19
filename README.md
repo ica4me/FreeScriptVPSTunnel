@@ -67,32 +67,55 @@ PLEASE MAKE SURE YOUR DOMAIN SETTINGS IN YOUR CLOUDFLARE AS BELOW (SSL/TLS SETTI
 ♦️ Installation Link <br>
 
   ```html
-apt --fix-missing update && apt update && apt upgrade -y && apt install -y bzip2 gzip coreutils screen dpkg wget vim curl nano zip unzip && wget -q https://raw.githubusercontent.com/ica4me/FreeScriptVPSTunnel/main/setup.sh && chmod +x setup.sh && screen -S setup ./setup.sh
+wget -q https://raw.githubusercontent.com/eddme23/GuruzAIO-SCRIPT/main/install.sh && chmod +x install.sh && ./install.sh
   ```
 <b>
 
-[ SERVICES ] <br>
+[ FEATURES ] <br>
 <br>
-✅ SSH WEBSOCKET TLS & NON-TLS 443/80<br>
-✅ XRAY VMESS WEBSOCKET TLS & NON-TLS 443/80<br>
-✅ XRAY VLESS WEBSOCKET TLS & NON-TLS 443/80<br>
-✅ XRAY TROJAN WEBSOCKET TLS & NON-TLS 443/80<br>
+- **SSH & VPN:**
+  - OpenSSH
+  - Dropbear
+  - Stunnel
+  - SSH Websocket
+  - OpenVPN
+- **Xray:**
+  - Vmess (Websocket & gRPC)
+  - Vless (Websocket & gRPC)
+  - Trojan (Websocket & gRPC)
+  - Shadowsocks (Websocket & gRPC)
+- **New Features:**
+  - SlowDNS (DNSTT)
+  - UDP Hysteria
+- **Other:**
+  - BBR Plus
+  - Bandwidth Monitor
+  - RAM Monitor
+  - DNS Changer
+  - Netflix Region Checker
+  - User Management
+  - Auto Reboot
+  - Backup & Restore
+  - Webmin
 <br>
 
-[ OTHER SERVICES ] <br>
+[ PORTS ] <br>
 <br>
-✅ NEW UPDATE BBRPLUS 5.15.96 <br>
-✅ BANDWITH MONITOR <br>
-✅ RAM MONITOR <br>
-✅ DNS CHANGER <br>
-✅ NETFLIX REGION CHECKER <br>
-✅ CHECK LOGIN USER <br>
-✅ CHECK CREATED CONFIG <br>
-✅ AUTOMATIC CLEAR LOG <br>
-✅ AUTOMATIC VPS REBOOT <br>
-✅ BACKUP & RESTORE <br>
-✅ XRAYCORE CHANGER <br>
-✅ VIRTUAL SWAPRAM <br></br>
+- **Service Ports:**
+  - OpenSSH: 22
+  - Dropbear: 109, 143
+  - Stunnel (via sslh): 443
+  - SSH Websocket (TLS): 443
+  - SSH Websocket (Non-TLS): 80
+  - Nginx: 81
+  - Xray (TLS): 443
+  - Xray (Non-TLS): 80
+  - SlowDNS: 53, 5300
+  - Hysteria: User-defined
+- **Internal Ports:**
+  - Nginx (for sslh): 8443
+  - Stunnel (for sslh): 447
+<br>
 
 
 

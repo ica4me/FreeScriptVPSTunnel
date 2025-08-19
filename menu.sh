@@ -164,7 +164,7 @@ echo ""
 read -n 1 -s -r -p "Press any key to back on menu"
 menu
 }
-export sem=$( curl -s https://raw.githubusercontent.com/ica4me/FreeScriptVPSTunnel/main/test/versions)
+export sem=$( curl -s https://raw.githubusercontent.com/eddme23/GuruzAIO-SCRIPT/main/test/versions)
 export pak=$( cat /home/.ver)
 IPVPS=$(curl -s ipinfo.io/ip )
 ISPVPS=$( curl -s ipinfo.io/org )
@@ -232,7 +232,7 @@ case $opt in
 20) clear ; cat /root/log-install.txt ;;
 21) clear ; clearlog ;;
 #99) clear ; update ;;
-22) clear ; wget https://raw.githubusercontent.com/ica4me/FreeScriptVPSTunnel/main/cf.sh && chmod +x cf.sh && ./cf.sh ;;
+22) clear ; wget https://raw.githubusercontent.com/eddme23/GuruzAIO-SCRIPT/main/cf.sh && chmod +x cf.sh && ./cf.sh ;;
 
 0) clear ; menu ;;
 x) exit ;;
