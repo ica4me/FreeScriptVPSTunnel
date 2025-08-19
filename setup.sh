@@ -147,7 +147,7 @@ mkdir -p /usr/local/etc/xray
 mkdir -p /var/lib/scrz-prem >/dev/null 2>&1
 echo "IP=$host" >> /var/lib/scrz-prem/ipvps.conf
 echo $host > /etc/xray/domain
-wget https://raw.githubusercontent.com/eddme23/GuruzAIO-SCRIPT/main/cf.sh && chmod +x cf.sh && ./cf.sh
+chmod +x cf.sh && ./cf.sh
 
 sleep 2
 
@@ -156,79 +156,79 @@ echo -e "$white\033[0;34m┌─────────────────�
 echo -e "                          ⇱ INSTALL DOMAIN ⇲            "
 echo -e "$white\033[0;34m└─────────────────────────────────────────┘${NC}"
 sleep 1
-wget https://raw.githubusercontent.com/eddme23/GuruzAIO-SCRIPT/main/cf.sh && chmod +x cf.sh && ./cf.sh
+chmod +x cf.sh && ./cf.sh
 #install jembot
 echo -e "$white\033[0;34m┌─────────────────────────────────────────┐${NC}"
 echo -e " \E[41;1;39m           ⇱ Install Jembot ⇲            \E[0m$NC"
 echo -e "$white\033[0;34m└─────────────────────────────────────────┘${NC}"
-sleep 1 
-wget -q https://raw.githubusercontent.com/eddme23/GuruzAIO-SCRIPT/main/jembot.sh && chmod +x jembot.sh && ./jembot.sh
+sleep 1
+chmod +x jembot.sh && ./jembot.sh
 #install ssh-vpn
 echo -e "$white\033[0;34m┌─────────────────────────────────────────┐${NC}"
 echo -e " \E[41;1;39m          ⇱ Install SSH / WS ⇲           \E[0m$NC"
 echo -e "$white\033[0;34m└─────────────────────────────────────────┘${NC}"
 sleep 1
-wget -q https://raw.githubusercontent.com/eddme23/GuruzAIO-SCRIPT/main/ssh-vpn.sh && chmod +x ssh-vpn.sh && ./ssh-vpn.sh
+chmod +x ssh-vpn.sh && ./ssh-vpn.sh
 #install ins-xray
 echo -e "$white\033[0;34m┌─────────────────────────────────────────┐${NC}"
 echo -e " \E[41;1;39m            ⇱ Install Xray ⇲             \E[0m$NC"
 echo -e "$white\033[0;34m└─────────────────────────────────────────┘${NC}"
-sleep 1 
-wget -q https://raw.githubusercontent.com/eddme23/GuruzAIO-SCRIPT/main/ins-xray.sh && chmod +x ins-xray.sh && ./ins-xray.sh
-wget -q https://raw.githubusercontent.com/eddme23/GuruzAIO-SCRIPT/main/set-br.sh && chmod +x set-br.sh && ./set-br.sh
+sleep 1
+chmod +x ins-xray.sh && ./ins-xray.sh
+chmod +x set-br.sh && ./set-br.sh
 #install slowdns
 echo -e "$white\033[0;34m┌─────────────────────────────────────────┐${NC}"
 echo -e " \E[41;1;39m            ⇱ Install SlowDNS ⇲             \E[0m$NC"
 echo -e "$white\033[0;34m└─────────────────────────────────────────┘${NC}"
 sleep 1
-wget -q https://raw.githubusercontent.com/eddme23/GuruzAIO-SCRIPT/main/slowdns.sh && chmod +x slowdns.sh && ./slowdns.sh
+chmod +x slowdns.sh && ./slowdns.sh
 
 #install hysteria
 echo -e "$white\033[0;34m┌─────────────────────────────────────────┐${NC}"
 echo -e " \E[41;1;39m            ⇱ Install Hysteria ⇲             \E[0m$NC"
 echo -e "$white\033[0;34m└─────────────────────────────────────────┘${NC}"
 sleep 1
-wget -q https://raw.githubusercontent.com/eddme23/GuruzAIO-SCRIPT/main/hysteria.sh && chmod +x hysteria.sh && ./hysteria.sh
+chmod +x hysteria.sh && ./hysteria.sh
 
-# // Download Data
-echo -e "${GREEN}Download Data${NC}"
-wget -q -O /usr/bin/add-ws "https://raw.githubusercontent.com/eddme23/GuruzAIO-SCRIPT/main/add-ws.sh"
-wget -q -O /usr/bin/add-ssws "https://raw.githubusercontent.com/eddme23/GuruzAIO-SCRIPT/main/add-ssws.sh"
-wget -q -O /usr/bin/add-socks "https://raw.githubusercontent.com/eddme23/GuruzAIO-SCRIPT/main/add-socks.sh"
-wget -q -O /usr/bin/add-vless "https://raw.githubusercontent.com/eddme23/GuruzAIO-SCRIPT/main/add-vless.sh"
-wget -q -O /usr/bin/add-tr "https://raw.githubusercontent.com/eddme23/GuruzAIO-SCRIPT/main/add-tr.sh"
-wget -q -O /usr/bin/add-trgo "https://raw.githubusercontent.com/eddme23/GuruzAIO-SCRIPT/main/add-trgo.sh"
-wget -q -O /usr/bin/autoreboot "https://raw.githubusercontent.com/eddme23/GuruzAIO-SCRIPT/main/autoreboot.sh"
-wget -q -O /usr/bin/restart "https://raw.githubusercontent.com/eddme23/GuruzAIO-SCRIPT/main/restart.sh"
-wget -q -O /usr/bin/tendang "https://raw.githubusercontent.com/eddme23/GuruzAIO-SCRIPT/main/tendang.sh"
-wget -q -O /usr/bin/clearlog "https://raw.githubusercontent.com/eddme23/GuruzAIO-SCRIPT/main/clearlog.sh"
-wget -q -O /usr/bin/running "https://raw.githubusercontent.com/eddme23/GuruzAIO-SCRIPT/main/running.sh"
-wget -q -O /usr/bin/cek-trafik "https://raw.githubusercontent.com/eddme23/GuruzAIO-SCRIPT/main/cek-trafik.sh"
-wget -q -O /usr/bin/cek-speed "https://raw.githubusercontent.com/eddme23/GuruzAIO-SCRIPT/main/speedtes_cli.py"
-wget -q -O /usr/bin/cek-bandwidth "https://raw.githubusercontent.com/eddme23/GuruzAIO-SCRIPT/main/cek-bandwidth.sh"
-wget -q -O /usr/bin/cek-ram "https://raw.githubusercontent.com/eddme23/GuruzAIO-SCRIPT/main/ram.sh"
-wget -q -O /usr/bin/limit-speed "https://raw.githubusercontent.com/eddme23/GuruzAIO-SCRIPT/main/limit-speed.sh"
-wget -q -O /usr/bin/menu-vless "https://raw.githubusercontent.com/eddme23/GuruzAIO-SCRIPT/main/menu-vless.sh"
-wget -q -O /usr/bin/menu-vmess "https://raw.githubusercontent.com/eddme23/GuruzAIO-SCRIPT/main/menu-vmess.sh"
-wget -q -O /usr/bin/menu-socks "https://raw.githubusercontent.com/eddme23/GuruzAIO-SCRIPT/main/menu-socks.sh"
-wget -q -O /usr/bin/menu-ss "https://raw.githubusercontent.com/eddme23/GuruzAIO-SCRIPT/main/menu-ss.sh"
-wget -q -O /usr/bin/menu-trojan "https://raw.githubusercontent.com/eddme23/GuruzAIO-SCRIPT/main/menu-trojan.sh"
-wget -q -O /usr/bin/menu-trgo "https://raw.githubusercontent.com/eddme23/GuruzAIO-SCRIPT/main/menu-trgo.sh"
-wget -q -O /usr/bin/menu-ssh "https://raw.githubusercontent.com/eddme23/GuruzAIO-SCRIPT/main/menu-ssh.sh"
-wget -q -O /usr/bin/menu-bckp "https://raw.githubusercontent.com/eddme23/GuruzAIO-SCRIPT/main/menu-bckp-telegram.sh"
-wget -q -O /usr/bin/menu-bckp "https://raw.githubusercontent.com/eddme23/GuruzAIO-SCRIPT/main/menu-bckp-github.sh"
-wget -q -O /usr/bin/bckp "https://raw.githubusercontent.com/eddme23/GuruzAIO-SCRIPT/main/bckpbot.sh"
-wget -q -O /usr/bin/usernew "https://raw.githubusercontent.com/eddme23/GuruzAIO-SCRIPT/main/usernew.sh"
-# wget -q -O /usr/bin/menu "https://raw.githubusercontent.com/eddme23/GuruzAIO-SCRIPT/main/menu.sh"
-wget -q -O /usr/bin/menu "https://raw.githubusercontent.com/eddme23/GuruzAIO-SCRIPT/main/menu4.sh"
-wget -q -O /usr/bin/wbm "https://raw.githubusercontent.com/eddme23/GuruzAIO-SCRIPT/main/webmin.sh"
-wget -q -O /usr/bin/xp "https://raw.githubusercontent.com/eddme23/GuruzAIO-SCRIPT/main/xp.sh"
-wget -q -O /usr/bin/update "https://raw.githubusercontent.com/eddme23/GuruzAIO-SCRIPT/main/update.sh"
-wget -q -O /usr/bin/dns "https://raw.githubusercontent.com/eddme23/GuruzAIO-SCRIPT/main/dns.sh"
-wget -q -O /usr/bin/netf "https://raw.githubusercontent.com/eddme23/GuruzAIO-SCRIPT/main/netf.sh"
-wget -q -O /usr/bin/bbr "https://raw.githubusercontent.com/eddme23/GuruzAIO-SCRIPT/main/bbr.sh"
-wget -q -O /usr/bin/menu-slowdns "https://raw.githubusercontent.com/eddme23/GuruzAIO-SCRIPT/main/menu-slowdns.sh"
-wget -q -O /usr/bin/menu-hysteria "https://raw.githubusercontent.com/eddme23/GuruzAIO-SCRIPT/main/menu-hysteria.sh"
+# // Copy Data
+echo -e "${GREEN}Copying Data${NC}"
+cp -f add-ws.sh /usr/bin/add-ws
+cp -f add-ssws.sh /usr/bin/add-ssws
+cp -f add-socks.sh /usr/bin/add-socks
+cp -f add-vless.sh /usr/bin/add-vless
+cp -f add-tr.sh /usr/bin/add-tr
+cp -f add-trgo.sh /usr/bin/add-trgo
+cp -f autoreboot.sh /usr/bin/autoreboot
+cp -f restart.sh /usr/bin/restart
+cp -f tendang.sh /usr/bin/tendang
+cp -f clearlog.sh /usr/bin/clearlog
+cp -f running.sh /usr/bin/running
+cp -f cek-trafik.sh /usr/bin/cek-trafik
+cp -f speedtes_cli.py /usr/bin/cek-speed
+cp -f cek-bandwidth.sh /usr/bin/cek-bandwidth
+cp -f ram.sh /usr/bin/cek-ram
+cp -f limit-speed.sh /usr/bin/limit-speed
+cp -f menu-vless.sh /usr/bin/menu-vless
+cp -f menu-vmess.sh /usr/bin/menu-vmess
+cp -f menu-socks.sh /usr/bin/menu-socks
+cp -f menu-ss.sh /usr/bin/menu-ss
+cp -f menu-trojan.sh /usr/bin/menu-trojan
+cp -f menu-trgo.sh /usr/bin/menu-trgo
+cp -f menu-ssh.sh /usr/bin/menu-ssh
+cp -f menu-bckp-telegram.sh /usr/bin/menu-bckp
+cp -f menu-bckp-github.sh /usr/bin/menu-bckp
+cp -f bckpbot.sh /usr/bin/bckp
+cp -f usernew.sh /usr/bin/usernew
+# cp -f menu.sh /usr/bin/menu
+cp -f menu4.sh /usr/bin/menu
+cp -f webmin.sh /usr/bin/wbm
+cp -f xp.sh /usr/bin/xp
+cp -f update.sh /usr/bin/update
+cp -f dns.sh /usr/bin/dns
+cp -f netf.sh /usr/bin/netf
+cp -f bbr.sh /usr/bin/bbr
+cp -f menu-slowdns.sh /usr/bin/menu-slowdns
+cp -f menu-hysteria.sh /usr/bin/menu-hysteria
 #wget -q -O /usr/bin/del-xrays "https://raw.githubusercontent.com/eddme23/GuruzAIO-SCRIPT/main/del-xrays.sh"
 #wget -q -O /usr/bin/user-xrays "https://raw.githubusercontent.com/eddme23/GuruzAIO-SCRIPT/main/user-xrays.sh"
 chmod +x /usr/bin/add-ws

@@ -79,8 +79,11 @@ apt-get --reinstall --fix-missing install -y sudo dpkg psmisc socat jq ruby wond
 # // Setting Timezone
 ln -fs /usr/share/zoneinfo/Asia/Jakarta /etc/localtime
 
-# // Clone Repository
-git clone https://github.com/eddme23/GuruzAIO-SCRIPT.git /root/GuruzAIO-SCRIPT
+# // Create destination directory
+mkdir -p /root/GuruzAIO-SCRIPT
+
+# // Copy local files to destination
+cp -r . /root/GuruzAIO-SCRIPT/
 
 # // Move To GuruzAIO-SCRIPT Directory
 cd /root/GuruzAIO-SCRIPT
