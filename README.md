@@ -67,7 +67,7 @@ PLEASE MAKE SURE YOUR DOMAIN SETTINGS IN YOUR CLOUDFLARE AS BELOW (SSL/TLS SETTI
 ♦️ Installation Link <br>
 
   ```html
-wget -q https://raw.githubusercontent.com/eddme23/GuruzAIO/main/install.sh && chmod +x install.sh && ./install.sh
+wget -q https://raw.githubusercontent.com/eddme23/GuruzAIO-SCRIPT/main/install.sh && chmod +x install.sh && ./install.sh
   ```
 <b>
 

@@ -80,10 +80,10 @@ apt-get --reinstall --fix-missing install -y sudo dpkg psmisc socat jq ruby wond
 ln -fs /usr/share/zoneinfo/Asia/Jakarta /etc/localtime
 
 # // Clone Repository
-git clone https://github.com/eddme23/GuruzAIO.git /root/GuruzAIO
+git clone https://github.com/eddme23/GuruzAIO-SCRIPT.git /root/GuruzAIO-SCRIPT
 
-# // Move To GuruzAIO Directory
-cd /root/GuruzAIO
+# // Move To GuruzAIO-SCRIPT Directory
+cd /root/GuruzAIO-SCRIPT
 
 # // Starting Setup
 chmod +x setup.sh

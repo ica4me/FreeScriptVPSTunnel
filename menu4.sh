@@ -178,7 +178,7 @@ echo ""
 read -n 1 -s -r -p "Press any key to back on menu"
 menu
 }
-export sem=$( curl -s https://raw.githubusercontent.com/eddme23/GuruzAIO/main/test/versions)
+export sem=$( curl -s https://raw.githubusercontent.com/eddme23/GuruzAIO-SCRIPT/main/test/versions)
 export pak=$( cat /home/.ver)
 IPVPS=$(curl -s ipinfo.io/ip )
 IPVPS=$(curl -sS ipv4.icanhazip.com)
@@ -305,7 +305,7 @@ case $opt in
 99) clear ; restore ;;
 #88) clear ; wget https://raw.githubusercontent.com/NevermoreSSH/Vergil/main2/addons/dns2.sh && chmod +x dns2.sh && ./dns2.sh ;;
 #99) clear ; wget https://raw.githubusercontent.com/NevermoreSSH/Vergil/main/Tunnel/udp.sh && bash udp.sh ;;
-#22) clear ; wget https://raw.githubusercontent.com/eddme23/GuruzAIO/main/cf.sh && chmod +x cf.sh && ./cf.sh ;;
+#22) clear ; wget https://raw.githubusercontent.com/eddme23/GuruzAIO-SCRIPT/main/cf.sh && chmod +x cf.sh && ./cf.sh ;;
 #25) clear ; del-xrays ;;
 #30) clear ; user-xrays ;;
 0) clear ; menu ;;

@@ -155,9 +155,9 @@ apt install -y nginx
 cd
 rm -fr /etc/nginx/sites-enabled/default
 rm -fr /etc/nginx/sites-available/default
-wget -q -O /etc/nginx/nginx.conf "https://raw.githubusercontent.com/eddme23/GuruzAIO/main/nginx.conf"
+wget -q -O /etc/nginx/nginx.conf "https://raw.githubusercontent.com/eddme23/GuruzAIO-SCRIPT/main/nginx.conf"
 #mkdir -p /home/vps/public_html
-wget -q -O /etc/nginx/conf.d/vps.conf "https://raw.githubusercontent.com/eddme23/GuruzAIO/main/vps.conf"
+wget -q -O /etc/nginx/conf.d/vps.conf "https://raw.githubusercontent.com/eddme23/GuruzAIO-SCRIPT/main/vps.conf"
 
 # Install Xray #
 #==========#
