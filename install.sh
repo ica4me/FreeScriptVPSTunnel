@@ -1,4 +1,5 @@
 #!/bin/bash
+set -e
 # =========================================
 # Quick Setup | Script Setup Manager
 # Edition : Stable Edition V1.0

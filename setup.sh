@@ -1,3 +1,6 @@
+#!/bin/bash
+set -e
+
 dateFromServer=$(curl -v --insecure --silent https://google.com/ 2>&1 | grep Date | sed -e 's/< Date: //')
 
 # // Root Checking
@@ -54,12 +57,17 @@ export Auther=".geovpn"
 
 # // Exporting Script Version
 export VERSION="1.1"
+
+# // Script Configuration
+GO_VERSION="1.22.0"
+GO_ARCH="amd64" # Or arm64
+TIMEZONE="Asia/Jakarta"
  
 # // Exporint IP AddressInformation
 export IP=$( curl -s https://ipinfo.io/ip/ )
 
 # // Mengatur zona waktu ke Jakarta / WIB / GMT +7
-ln -fs /usr/share/zoneinfo/Asia/Jakarta /etc/localtime
+ln -fs /usr/share/zoneinfo/${TIMEZONE} /etc/localtime
 
 
 # // cek old script
@@ -102,8 +110,7 @@ apt-get remove --purge firewalld* -y
 apt-get remove --purge exim4* -y
 apt autoremove -y
 
-# // Update
-apt update -y
+# // Update (Handled later with upgrade)
 
 # // Install Requirement Tools
 apt-get --reinstall --fix-missing install -y sudo dpkg psmisc socat jq ruby wondershaper python2 tmux nmap bzip2 gzip coreutils wget screen rsyslog iftop htop net-tools zip unzip wget vim net-tools curl nano sed screen gnupg gnupg1 bc apt-transport-https build-essential gcc g++ automake make autoconf perl m4 dos2unix dropbear libreadline-dev zlib1g-dev libssl-dev dirmngr libxml-parser-perl neofetch git lsof iptables iptables-persistent
@@ -112,7 +119,15 @@ gem install lolcat
 
 # // Install Go
 echo -e "${INFO} Installing Go..."
-rm -fr /usr/bin/go ; wget https://go.dev/dl/go1.22.0.linux-amd64.tar.gz ; sudo tar -C /usr/local -xzf go1.22.0.linux-amd64.tar.gz ; rm -fr /root/go1.22.0.linux-amd64.tar.gz ; echo "export PATH="/usr/local/go/bin:$PATH:/rere"" > /root/.bashrc ; cd ; source .bashrc ; go version
+rm -rf /usr/local/go
+GO_TARBALL="go${GO_VERSION}.linux-${GO_ARCH}.tar.gz"
+wget -q "https://go.dev/dl/${GO_TARBALL}"
+sudo tar -C /usr/local -xzf "${GO_TARBALL}"
+rm -f "${GO_TARBALL}"
+echo "export PATH=/usr/local/go/bin:$PATH" >> /root/.bashrc
+# Source the profile to make the new go available for the rest of the script
+source /root/.bashrc
+go version
 
 # // Update & Upgrade
 apt update -y
@@ -151,12 +166,7 @@ chmod +x cf.sh && ./cf.sh
 
 sleep 2
 
-#install jembot
-echo -e "$white\033[0;34m┌─────────────────────────────────────────┐${NC}"
-echo -e "                          ⇱ INSTALL DOMAIN ⇲            "
-echo -e "$white\033[0;34m└─────────────────────────────────────────┘${NC}"
-sleep 1
-chmod +x cf.sh && ./cf.sh
+# [Jules] Redundant cf.sh call removed.
 #install jembot
 echo -e "$white\033[0;34m┌─────────────────────────────────────────┐${NC}"
 echo -e " \E[41;1;39m           ⇱ Install Jembot ⇲            \E[0m$NC"
@@ -316,19 +326,14 @@ service cron restart >/dev/null 2>&1
 service cron reload >/dev/null 2>&1
 
 clear
-cat> /root/.profile << END
-# ~/.profile: executed by Bourne-compatible login shells.
-
-if [ "$BASH" ]; then
-  if [ -f ~/.bashrc ]; then
-    . ~/.bashrc
-  fi
+# Make sure menu runs on login, but don't overwrite the whole .profile
+if ! grep -Fxq "menu" /root/.profile; then
+  echo "" >> /root/.profile
+  echo "# Added by GuruzAIO-SCRIPT to run menu on login" >> /root/.profile
+  echo "mesg n || true" >> /root/.profile
+  echo "clear" >> /root/.profile
+  echo "menu" >> /root/.profile
 fi
-
-mesg n || true
-clear
-menu
-END
 chmod 644 /root/.profile
 
 if [ -f "/root/log-install.txt" ]; then
@@ -349,23 +354,9 @@ gg="PM"
 else
 gg="AM"
 fi
-echo -e "[ ${green}Pleas Wait Update DB ${NC} ]"
-git clone https://github.com/NevermoreSSH/limit.git /root/limit/ &> /dev/null
-babu=$(cat /etc/.geovpn/license.key)
-echo -e "$babu $IP $Masa_Laku_License_Berlaku_Sampai" >> /root/limit/limit.txt
-cd /root/limit
-    git config --global user.email "pribadi.no99@gmail.com" &> /dev/null
-    git config --global user.name "NevermoreSSH" &> /dev/null
-    rm -fr .git &> /dev/null
-    git init &> /dev/null
-    git add . &> /dev/null
-    git commit -m m &> /dev/null
-    git branch -M main &> /dev/null
-    git remote add origin https://github.com/NevermoreSSH/limit
-    git push -f https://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@github.com/kenDevXD/limit.git &> /dev/null
-cd
-echo "1.1" >> /home/.ver
-rm -fr /root/limit
+# [Jules] Removed insecure license/IP tracking functionality
+# This functionality involved pushing data to a GitHub repository using a hardcoded Personal Access Token.
+# This has been removed to fix a critical security vulnerability.
 curl -sS ifconfig.me > /etc/myipvps
 echo " "
 echo "====================-[ NevermoreSSH TUNNELING ]-===================="
