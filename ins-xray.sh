@@ -247,6 +247,17 @@ server {
         proxy_set_header Host \\$http_host;
     }
 
+    location = /ssh-ws {
+        proxy_redirect off;
+        proxy_pass http://127.0.0.1:2082;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade \\$http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_set_header Host \\$http_host;
+        proxy_set_header X-Real-IP \\$remote_addr;
+        proxy_set_header X-Forwarded-For \\$proxy_add_x_forwarded_for;
+    }
+
     location = /vless {
         proxy_redirect off;
         proxy_pass http://127.0.0.1:\${vless};
@@ -364,6 +375,23 @@ cat <<EOF> /etc/xray/config.json
     "loglevel": "warning"
   },
   "inbounds": [
+    {
+      "listen": "127.0.0.1",
+      "port": 2082,
+      "protocol": "dokodemo-door",
+      "settings": {
+        "address": "127.0.0.1",
+        "port": 22,
+        "network": "tcp"
+      },
+      "streamSettings": {
+        "network": "ws",
+        "wsSettings": {
+          "path": "/ssh-ws"
+        }
+      },
+      "tag": "ssh-ws"
+    },
       {
       "listen": "127.0.0.1",
       "port": 10085,

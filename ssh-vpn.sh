@@ -131,33 +131,33 @@ cd
 clear 
 
 # Getting websocket ssl stunnel
-wget -q -O /usr/local/bin/ws-stunnel "${REPO_URL}/ws-stunnel"
-chmod +x /usr/local/bin/ws-stunnel
+# wget -q -O /usr/local/bin/ws-stunnel "${REPO_URL}/ws-stunnel"
+# chmod +x /usr/local/bin/ws-stunnel
 
 # Installing Service Ovpn Websocket
-cat > /etc/systemd/system/ws-stunnel.service << END
-[Unit]
-Description=Ovpn Websocket By Akhir Zaman
-Documentation=https://xnxx.com
-After=network.target nss-lookup.target
-
-[Service]
-Type=simple
-User=root
-CapabilityBoundingSet=CAP_NET_ADMIN CAP_NET_BIND_SERVICE
-AmbientCapabilities=CAP_NET_ADMIN CAP_NET_BIND_SERVICE
-NoNewPrivileges=true
-ExecStart=/usr/bin/python2 -O /usr/local/bin/ws-stunnel
-Restart=on-failure
-
-[Install]
-WantedBy=multi-user.target
-END
-
-systemctl daemon-reload >/dev/null 2>&1
-systemctl enable ws-stunnel >/dev/null 2>&1
-systemctl start ws-stunnel >/dev/null 2>&1
-systemctl restart ws-stunnel >/dev/null 2>&1
+# cat > /etc/systemd/system/ws-stunnel.service << END
+# [Unit]
+# Description=Ovpn Websocket By Akhir Zaman
+# Documentation=https://xnxx.com
+# After=network.target nss-lookup.target
+#
+# [Service]
+# Type=simple
+# User=root
+# CapabilityBoundingSet=CAP_NET_ADMIN CAP_NET_BIND_SERVICE
+# AmbientCapabilities=CAP_NET_ADMIN CAP_NET_BIND_SERVICE
+# NoNewPrivileges=true
+# ExecStart=/usr/bin/python2 -O /usr/local/bin/ws-stunnel
+# Restart=on-failure
+#
+# [Install]
+# WantedBy=multi-user.target
+# END
+#
+# systemctl daemon-reload >/dev/null 2>&1
+# systemctl enable ws-stunnel >/dev/null 2>&1
+# systemctl start ws-stunnel >/dev/null 2>&1
+# systemctl restart ws-stunnel >/dev/null 2>&1
 
 clear
 
@@ -305,6 +305,7 @@ client = no
 socket = a:SO_REUSEADDR=1
 socket = l:TCP_NODELAY=1
 socket = r:TCP_NODELAY=1
+foreground = yes
 
 [dropbear]
 accept = 447
@@ -320,43 +321,24 @@ connect = 127.0.0.1:1194
 
 END
 
-# make a certificate
-#openssl genrsa -out key.pem 2048  >/dev/null 2>&1
-#openssl req -new -x509 -key key.pem -out cert.pem -days 1095 \
-#-subj "/C=$country/ST=$state/L=$locality/O=$organization/OU=$organizationalunit/CN=$commonname/emailAddress=$email"  >/dev/null 2>&1
-#cat key.pem cert.pem >> /etc/stunnel/stunnel.pem
-
-# konfigurasi stunnel
-#echo "ENABLED=1" >> /etc/default/stunnel4
-#sed -i 's/ENABLED=0/ENABLED=1/g' /etc/default/stunnel4
-#systemctl daemon-reload >/dev/null 2>&1
-#/etc/init.d/stunnel4 start >/dev/null 2>&1
-#/etc/init.d/stunnel4 restart >/dev/null 2>&1
-
 # Service Stunnel5 systemctl restart stunnel5
 rm -fr /etc/systemd/system/stunnel5.service
 cat > /etc/systemd/system/stunnel5.service << END
 [Unit]
 Description=Stunnel5 Service
-Documentation=https://stunnel.org
-Documentation=https://nekopoi.care
-After=syslog.target network-online.target
+After=network.target
 
 [Service]
 ExecStart=/usr/local/bin/stunnel5 /etc/stunnel5/stunnel5.conf
-Type=forking
+Type=simple
+Restart=on-failure
 
 [Install]
 WantedBy=multi-user.target
 END
 
-# Service Stunnel5 /etc/init.d/stunnel5
-rm -fr /etc/init.d/stunnel5
-wget -q -O /etc/init.d/stunnel5 "${REPO_URL}/stunnel5.init"
-
-# Ubah Izin Akses
-#chmod 600 /etc/stunnel5/stunnel5.pem
-chmod +x /etc/init.d/stunnel5
+# Remove old init.d script if it exists
+rm -f /etc/init.d/stunnel5
 cp -r /usr/local/bin/stunnel /usr/local/bin/stunnel5
 #mv /usr/local/bin/stunnel /usr/local/bin/stunnel5
 

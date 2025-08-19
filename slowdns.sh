@@ -16,69 +16,84 @@ if [ "${EUID}" -ne 0 ]; then
 fi
 
 clear
-echo -e "${INFO} Slow DNS Installation"
+echo -e "${INFO} DNSTT (SlowDNS) Installation"
 echo "================================="
 echo -e "${INFO} Note: You need a domain and you need to create an NS record"
 echo -e "${INFO} for a subdomain that points to this server's IP address."
-echo -e "${INFO} For example, if your domain is mydomain.com and your server IP is 1.2.3.4,"
-echo -e "${INFO} you should create an NS record for tunnel.mydomain.com pointing to ns.tunnel.mydomain.com,"
-echo -e "${INFO} and an A record for ns.tunnel.mydomain.com pointing to 1.2.3.4."
 echo "================================="
 echo ""
 
-read -p "Enter your Slow DNS subdomain (e.g., tunnel.mydomain.com): " subdomain
-if [ -z "$subdomain" ]; then
-    echo -e "${EROR} Subdomain cannot be empty."
+read -p "Enter your Nameserver domain for DNSTT (e.g., ns.yourdomain.com): " Nameserver
+if [ -z "$Nameserver" ]; then
+    echo -e "${EROR} Nameserver cannot be empty."
     exit 1
 fi
 
-read -s -p "Enter a password for the tunnel: " password
-if [ -z "$password" ]; then
-    echo -e "${EROR} Password cannot be empty."
-    exit 1
-fi
-echo ""
-
-# Install iodine
-echo -e "${INFO} Installing iodine..."
+# Install dependencies
+echo -e "${INFO} Installing dependencies..."
 apt-get update >/dev/null
-if ! apt-get install -y iodine; then
-    echo -e "${EROR} Failed to install iodine. Please check your repository."
-    exit 1
-fi
-echo -e "${OKEY} Iodine installed successfully."
+apt-get install -y git golang &>/dev/null
+echo -e "${OKEY} Dependencies installed successfully."
 
-# Create systemd service for iodined
-cat > /etc/systemd/system/iodined.service <<EOF
+# Install dnstt
+echo -e "${INFO} Installing dnstt..."
+cd /root
+rm -rf /etc/slowdns
+git clone https://www.bamsoftware.com/git/dnstt.git
+cd dnstt/dnstt-server
+go build
+mkdir -p /etc/slowdns/
+mv dnstt-server /etc/slowdns/dns-server
+chmod +x /etc/slowdns/dns-server
+/etc/slowdns/dns-server -gen-key -privkey-file /etc/slowdns/server.key -pubkey-file /etc/slowdns/server.pub
+echo -e "${OKEY} dnstt installed successfully."
+
+# Create systemd service
+echo -e "${INFO} Creating systemd service..."
+cat >/etc/systemd/system/dnstt.service <<END
 [Unit]
-Description=iodine DNS Tunnel Server
-After=network.target
+Description=DNSTT (SlowDNS) Service
+After=network.target nss-lookup.target
 
 [Service]
+Type=simple
 User=root
-ExecStart=/usr/sbin/iodined -f -c -P ${password} 10.0.0.1 ${subdomain} -DD
-Restart=always
-RestartSec=3
+CapabilityBoundingSet=CAP_NET_ADMIN CAP_NET_BIND_SERVICE
+AmbientCapabilities=CAP_NET_ADMIN CAP_NET_BIND_SERVICE
+NoNewPrivileges=true
+ExecStart=/etc/slowdns/dns-server -udp :5300 -privkey-file /etc/slowdns/server.key ${Nameserver} 127.0.0.1:22
+Restart=on-failure
 
 [Install]
 WantedBy=multi-user.target
-EOF
+END
+echo -e "${OKEY} Systemd service created."
 
-# Enable and start the service
-systemctl enable iodined >/dev/null 2>&1
-if ! systemctl start iodined; then
-    echo -e "${EROR} Failed to start iodined service. Please check the configuration."
-    journalctl -u iodined --no-pager -l
+# Configure firewall
+echo -e "${INFO} Configuring firewall..."
+interface=$(ip route get 8.8.8.8 | awk '/dev/ {print $5}')
+iptables -I INPUT -p udp --dport 5300 -j ACCEPT &>/dev/null
+iptables -t nat -I PREROUTING -i $interface -p udp --dport 53 -j REDIRECT --to-ports 5300
+iptables-save >/etc/iptables.up.rules
+netfilter-persistent save
+netfilter-persistent reload
+echo -e "${OKEY} Firewall configured."
+
+# Enable and start service
+echo -e "${INFO} Starting DNSTT service..."
+systemctl daemon-reload
+systemctl enable dnstt
+if ! systemctl start dnstt; then
+    echo -e "${EROR} Failed to start DNSTT service."
+    journalctl -u dnstt --no-pager -l
     exit 1
 fi
 
-echo -e "${OKEY} Slow DNS server started successfully."
+echo -e "${OKEY} DNSTT (SlowDNS) server started successfully."
 echo ""
 echo "================================="
-echo "Slow DNS Connection Info"
+echo "DNSTT (SlowDNS) Connection Info"
 echo "================================="
-echo "Server (your NS record): ${subdomain}"
-echo "Password: ${password}"
-echo "Client command example:"
-echo "iodine -f -P ${password} ${subdomain}"
+echo "Nameserver: ${Nameserver}"
+echo "Public Key: $(cat /etc/slowdns/server.pub)"
 echo "================================="
