@@ -64,17 +64,10 @@ PLEASE MAKE SURE YOUR DOMAIN SETTINGS IN YOUR CLOUDFLARE AS BELOW (SSL/TLS SETTI
   ```html
  apt-get update && apt-get upgrade -y && apt dist-upgrade -y && update-grub && reboot
  ```
-♦️ Installation Steps <br>
+♦️ Installation Command <br>
 
   ```bash
-# 1. Clone the repository
-git clone https://github.com/eddyme23/GuruzAIO-SCRIPT.git
-
-# 2. Navigate to the script directory
-cd GuruzAIO-SCRIPT
-
-# 3. Run the installation script as root
-sudo bash install.sh
+git clone https://github.com/eddyme23/GuruzAIO-SCRIPT.git && cd GuruzAIO-SCRIPT && sudo bash install.sh
   ```
 <b>
 
