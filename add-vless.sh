@@ -1,3 +1,5 @@
+#!/bin/bash
+
 BIBlack='\033[1;90m'      # Black
 BIRed='\033[1;91m'        # Red
 BIGreen='\033[1;92m'      # Green
@@ -42,26 +44,22 @@ export BOLD="\e[1m"
 export WARNING="${RED}\e[5m"
 export UNDERLINE="\e[4m"
 
-# // Exporting URL Host
-export Server_URL="raw.githubusercontent.com/NevermoreSSH/Blueblue/main/test"
-export Server1_URL="raw.githubusercontent.com/NevermoreSSH/Blueblue/main/limit"
-export Server_Port="443"
-export Server_IP="underfined"
-export Script_Mode="Stable"
-export Auther=".geovpn"
-
 # // Root Checking
 if [ "${EUID}" -ne 0 ]; then
 		echo -e "${EROR} Please Run This Script As Root User !"
 		exit 1
 fi
 
-# // Exporting IP Address
-export IP=$( curl -s https://ipinfo.io/ip/ )
-
-# // Exporting Network Interface
-export NETWORK_IFACE="$(ip route show to default | awk '{print $5}')"
-
+# // Check if jq is installed
+if ! command -v jq &> /dev/null
+then
+    echo -e "${INFO} jq is not installed. Installing..."
+    apt-get update -y >/dev/null
+    if ! apt-get install -y jq; then
+        echo -e "${EROR} Failed to install jq. Please install it manually."
+        exit 1
+    fi
+fi
 
 clear
 source /var/lib/scrz-prem/ipvps.conf
@@ -72,35 +70,49 @@ domain=$IP
 fi
 tls="$(cat ~/log-install.txt | grep -w "Vless TLS" | cut -d: -f2|sed 's/ //g')"
 none="$(cat ~/log-install.txt | grep -w "Vless None TLS" | cut -d: -f2|sed 's/ //g')"
-until [[ $user =~ ^[a-zA-Z0-9_]+$ && ${CLIENT_EXISTS} == '0' ]]; do
-echo -e "\033[0;34m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\033[0m" | tee -a /etc/log-create-user.log
+
+echo -e "\033[0;34m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\033[0m"
 echo -e "\E[44;1;39m      Add XRAY VLESS Account      \E[0m"
-echo -e "\033[0;34m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\033[0m" | tee -a /etc/log-create-user.log
+echo -e "\033[0;34m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\033[0m"
 
-		read -rp "User: " -e user
-		CLIENT_EXISTS=$(grep -w $user /etc/xray/config.json | wc -l)
-
-		if [[ ${CLIENT_EXISTS} == '1' ]]; then
-clear
-		echo -e "\033[0;34m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\033[0m" | tee -a /etc/log-create-user.log
-		echo -e "\E[44;1;39m      Add XRAY VLESS Account      \E[0m"
-		echo -e "\033[0;34m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\033[0m" | tee -a /etc/log-create-user.log
-			echo ""
-			echo "A client with the specified name was already created, please choose another name."
-			echo ""
-			read -n 1 -s -r -p "Press any key to back on menu"
-			v2ray-menu
-		fi
-	done
+while true; do
+    read -rp "User: " -e user
+    if [[ ! "$user" =~ ^[a-zA-Z0-9_]+$ ]]; then
+        echo -e "${EROR} Invalid username. Please use only letters, numbers, and underscores."
+        continue
+    fi
+    CLIENT_EXISTS=$(jq --arg user "$user" '.inbounds[].settings.clients[] | select(.email == $user)' /etc/xray/config.json | wc -l)
+    if [[ ${CLIENT_EXISTS} -gt 0 ]]; then
+        echo -e "${EROR} A client with the specified name was already created, please choose another name."
+    else
+        break
+    fi
+done
 
 uuid=$(cat /proc/sys/kernel/random/uuid)
-read -p "Expired (days): " masaaktif
+
+while true; do
+    read -p "Expired (days): " masaaktif
+    if [[ "$masaaktif" =~ ^[0-9]+$ ]] && [ "$masaaktif" -gt 0 ]; then
+        break
+    else
+        echo -e "${EROR} Invalid input. Please enter a positive integer for the number of days."
+    fi
+done
 exp=`date -d "$masaaktif days" +"%Y-%m-%d"`
-sed -i '/#vless$/a\#vls '"$user $exp"'\
-},{"id": "'""$uuid""'","email": "'""$user""'"' /etc/xray/config.json
-sed -i '/#vlessgrpc$/a\#vlsg '"$user $exp"'\
-},{"id": "'""$uuid""'","email": "'""$user""'"' /etc/xray/config.json
-cat > /home/vps/public_html/vless-$user.txt <<-END
+
+# Add the new user to the config file
+config_file="/etc/xray/config.json"
+tmp_file="/etc/xray/config.json.tmp"
+
+if ! jq '(.inbounds[] | select(.protocol == "vless").settings.clients) += [{"id": "'"$uuid"'", "email": "'"$user"'", "exp": "'"$exp"'"}]' "$config_file" > "$tmp_file"; then
+    echo -e "${EROR} Failed to update xray configuration using jq."
+    rm -f "$tmp_file"
+    exit 1
+fi
+mv "$tmp_file" "$config_file"
+
+cat > /etc/xray/clients/vless-$user.txt <<-END
 
 ====================================================================
              P R O J E C T  O F  N E V E R M O R E S S H
@@ -127,7 +139,13 @@ END
 vlesslink1="vless://${uuid}@${domain}:443?type=ws&encryption=none&security=tls&host=${domain}&path=/vless&allowInsecure=1&sni=${domain}#XRAY_VLESS_TLS_${user}"
 vlesslink2="vless://${uuid}@${domain}:80?type=ws&encryption=none&security=none&host=${domain}&path=/vless#XRAY_VLESS_NTLS_${user}"
 vlesslink3="vless://${uuid}@${domain}:$tls?mode=gun&security=tls&encryption=none&type=grpc&serviceName=vless-grpc&sni=${domain}#VLESS_GRPC_${user}"
-systemctl restart xray
+
+if ! systemctl restart xray; then
+    echo -e "${EROR} Failed to restart xray service. Your configuration might be broken."
+    # Consider restoring the config from a backup here
+    exit 1
+fi
+
 clear
 echo -e "\033[0;34m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\033[0m" | tee -a /etc/log-create-user.log
 echo -e "\E[44;1;39m        XRAY VLESS Account        \E[0m" | tee -a /etc/log-create-user.log
@@ -147,8 +165,6 @@ echo -e "\033[0;34m━━━━━━━━━━━━━━━━━━━━�
 echo -e "Link none TLS : ${vlesslink2}" | tee -a /etc/log-create-user.log
 echo -e "\033[0;34m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\033[0m" | tee -a /etc/log-create-user.log
 echo -e "Link GRPC : ${vlesslink3}" | tee -a /etc/log-create-user.log
-echo -e "\033[0;34m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\033[0m" | tee -a /etc/log-create-user.log
-echo -e "Link Vless Config : http://${domain}:81/vless-$user.txt" | tee -a /etc/log-create-user.log
 echo -e "\033[0;34m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\033[0m" | tee -a /etc/log-create-user.log
 echo -e "Expired On : $exp" | tee -a /etc/log-create-user.log
 echo -e "\033[0;34m━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\033[0m" | tee -a /etc/log-create-user.log
